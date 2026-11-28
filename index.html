@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فضفضة نسائية</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#fff5f8;
+ color:#49313d;
+}
+header{
+ background:#bd668d;
+ color:white;
+ padding:25px 15px;
+ text-align:center;
+}
+header h1{margin:0 0 8px}
+.container{padding:18px;max-width:600px;margin:auto}
+.card{
+ background:white;
+ padding:17px;
+ border-radius:15px;
+ margin-bottom:13px;
+ box-shadow:0 3px 12px #0000000c;
+}
+button{
+ border:0;
+ border-radius:10px;
+ padding:12px 18px;
+ background:#bd668d;
+ color:white;
+ font-size:15px;
+ cursor:pointer;
+}
+input{
+ width:100%;
+ padding:13px;
+ border:1px solid #e8cbd8;
+ border-radius:10px;
+ margin:8px 0;
+ font-size:16px;
+}
+.room{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+#chat{
+ display:none;
+}
+#messages{
+ height:300px;
+ overflow-y:auto;
+ background:#fff8fb;
+ padding:12px;
+ border-radius:12px;
+ margin:12px 0;
+}
+.message{
+ background:#f6dce8;
+ padding:10px;
+ border-radius:12px;
+ margin:8px 0;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🌸 فضفضة نسائية</h1>
+<p>مساحة آمنة للكلام والفضفضة</p>
+</header>
+
+<div class="container">
+
+<div id="home">
+ <div class="card">
+  <h3>أهلاً بيكي ❤️</h3>
+  <p>اختاري غرفة وابدئي الفضفضة باسم مستعار.</p>
+  <input id="nickname" placeholder="اكتبي اسماً مستعاراً">
+ </div>
+
+ <div class="card">
+  <h3>غرف المحادثة</h3>
+  <div id="rooms">
+   <div class="room">
+    <span>🌷 الفضفضة العامة</span>
+    <button onclick="joinRoom('الفضفضة العامة')">دخول</button>
+   </div>
+   <hr>
+   <div class="room">
+    <span>💗 بيننا - غرفة خاصة</span>
+    <button onclick="joinRoom('بيننا - غرفة خاصة')">دخول</button>
+   </div>
+  </div>
+ </div>
+
+ <div class="card">
+  <h3>إنشاء غرفة جديدة</h3>
+  <input id="roomName" placeholder="اسم الغرفة">
+  <button onclick="createRoom()">إنشاء غرفة</button>
+ </div>
+</div>
+
+<div id="chat" class="card">
+ <h3 id="roomTitle">غرفة المحادثة</h3>
+ <div id="messages"></div>
+ <input id="messageInput" placeholder="اكتبي رسالتك...">
+ <button onclick="sendMessage()">إرسال</button>
+ <button onclick="alert('سيتم تفعيل المحادثة الصوتية في مرحلة الربط')">🎙️ صوت</button>
+ <button onclick="leaveRoom()">خروج</button>
+</div>
+
+</div>
+
+<script>
+let currentRoom='';
+let nickname='';
+
+function joinRoom(room){
+ nickname=document.getElementById('nickname').value.trim();
+ if(!nickname){
+  alert('اكتبي اسماً مستعاراً أولاً');
+  return;
+ }
+ currentRoom=room;
+ document.getElementById('home').style.display='none';
+ document.getElementById('chat').style.display='block';
+ document.getElementById('roomTitle').innerText='🌸 '+room;
+}
+
+function createRoom(){
+ const name=document.getElementById('roomName').value.trim();
+ if(!name)return alert('اكتبي اسم الغرفة');
+ const div=document.createElement('div');
+ div.className='room';
+ const span=document.createElement('span');
+ span.textContent='🌷 '+name;
+ const btn=document.createElement('button');
+ btn.textContent='دخول';
+ btn.onclick=()=>joinRoom(name);
+ div.append(span,btn);
+ document.getElementById('rooms').appendChild(div);
+ document.getElementById('roomName').value='';
+}
+
+function sendMessage(){
+ const input=document.getElementById('messageInput');
+ const text=input.value.trim();
+ if(!text)return;
+ const div=document.createElement('div');
+ div.className='message';
+ div.textContent=nickname+': '+text;
+ document.getElementById('messages').appendChild(div);
+ input.value='';
+}
+
+function leaveRoom(){
+ document.getElementById('chat').style.display='none';
+ document.getElementById('home').style.display='block';
+}
+</script>
+
+</body>
+</html>
